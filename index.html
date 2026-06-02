@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Front-End: HTML, CSS e JavaScript</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#221534",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary": "#67587b",
+                    "secondary-fixed": "#eddcff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "surface-container-low": "#eff4ff",
+                    "inverse-primary": "#d3bbff",
+                    "on-error": "#ffffff",
+                    "on-surface": "#121c2a",
+                    "primary-fixed-dim": "#d3bbff",
+                    "on-secondary-fixed-variant": "#4f4062",
+                    "on-primary-fixed": "#250059",
+                    "surface-container": "#e6eeff",
+                    "primary-fixed": "#ebddff",
+                    "surface-container-high": "#dee9fc",
+                    "background": "#f8f9ff",
+                    "secondary-fixed-dim": "#d2bfe8",
+                    "outline-variant": "#ccc3d7",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "tertiary": "#6000a5",
+                    "on-surface-variant": "#4a4455",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#e9d5ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d0dbed",
+                    "error-container": "#ffdad6",
+                    "on-background": "#121c2a",
+                    "surface-bright": "#f8f9ff",
+                    "outline": "#7b7486",
+                    "tertiary-container": "#7d21cb",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#5b00c5",
+                    "surface-variant": "#d9e3f6",
+                    "primary": "#5300b7",
+                    "on-primary-container": "#dac5ff",
+                    "on-tertiary-container": "#e3c2ff",
+                    "error": "#ba1a1a",
+                    "primary-container": "#6d28d9",
+                    "inverse-surface": "#27313f",
+                    "surface-tint": "#7331df",
+                    "on-error-container": "#93000a",
+                    "surface": "#f8f9ff",
+                    "surface-container-highest": "#d9e3f6",
+                    "on-tertiary-fixed": "#2c0051",
+                    "tertiary-fixed": "#f0dbff",
+                    "on-secondary-container": "#6a5a7e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "stack-md": "24px",
+                    "stack-sm": "12px",
+                    "stack-lg": "64px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "code-sm": ["JetBrains Mono"],
+                    "body-md": ["Inter"],
+                    "display": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "code-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .layer-1-shadow {
+            box-shadow: 0px 4px 20px rgba(31, 41, 55, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Header: TopNavBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md h-[72px] w-full fixed top-0 z-50 border-b border-outline/10 dark:border-outline-variant/10 shadow-sm">
+<div class="max-w-container-max mx-auto px-margin-desktop flex items-center justify-between h-full">
+<div class="font-headline-md text-headline-md font-bold text-primary">FrontendMastery</div>
+<nav class="hidden md:flex items-center gap-stack-md h-full">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Curriculum</a>
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1" href="#">Technologies</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Sandbox</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Community</a>
+</nav>
+<div class="flex items-center gap-stack-sm">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-surface-container border-none rounded-full py-2 pl-10 pr-4 text-body-md focus:ring-2 focus:ring-primary w-64" placeholder="Buscar tecnologias..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold hover:bg-primary/90 transition-all active:scale-95">Sign Up</button>
+</div>
+</div>
+</header>
+<main class="pt-[72px]">
+<!-- Hero Banner -->
+<section class="bg-primary-container py-stack-lg flex flex-col items-center justify-center text-center px-margin-mobile md:px-0">
+<div class="max-w-4xl fade-in-up">
+<h1 class="font-display text-display text-white mb-stack-sm">Front-End: HTML, CSS e JavaScript</h1>
+<p class="font-body-lg text-body-lg text-white/90 mb-stack-md max-w-2xl mx-auto">
+                    Domine as três linguagens fundamentais que compõem a web moderna através de uma abordagem técnica, rigorosa e prática.
+                </p>
+<div class="flex gap-stack-sm justify-center">
+<button class="bg-white text-primary px-8 py-3 rounded-lg font-bold hover:shadow-lg transition-all scale-100 hover:scale-105 active:scale-95">Começar Agora</button>
+<button class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white/10 transition-all">Ver Currículo</button>
+</div>
+</div>
+</section>
+<!-- Technology Overview (Cards) -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- HTML Card -->
+<div class="bg-surface layer-1-shadow p-stack-md rounded-xl hover:translate-y-[-4px] transition-transform duration-300 group">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-stack-sm group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="html">html</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">HTML5</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">A estrutura semântica da sua aplicação. Aprenda a organizar conteúdos de forma acessível e otimizada para buscadores.</p>
+</div>
+<!-- CSS Card -->
+<div class="bg-surface layer-1-shadow p-stack-md rounded-xl hover:translate-y-[-4px] transition-transform duration-300 group">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-stack-sm group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="css">css</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">CSS3</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Design, estilo e animação. Transforme estruturas simples em interfaces visuais ricas e responsivas.</p>
+</div>
+<!-- JS Card -->
+<div class="bg-surface layer-1-shadow p-stack-md rounded-xl hover:translate-y-[-4px] transition-transform duration-300 group">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-stack-sm group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="javascript">javascript</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">JavaScript</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">O motor da interatividade. Crie comportamentos complexos, manipule o DOM e conecte-se com APIs.</p>
+</div>
+</div>
+</section>
+<!-- Detailed Technology Explanations -->
+<!-- HTML Section -->
+<section class="bg-white py-stack-lg overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row items-center gap-stack-lg">
+<div class="flex-1">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Estrutura</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-stack-sm mb-stack-md">HTML: O Esqueleto da Web</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">O HyperText Markup Language (HTML) é a base de tudo o que você vê no navegador. Ele não é uma linguagem de programação, mas sim uma linguagem de marcação que define a estrutura semântica do conteúdo, garantindo que cabeçalhos, parágrafos, listas e imagens sejam interpretados corretamente.</p>
+<ul class="space-y-stack-sm">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Tags semânticas para SEO</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Acessibilidade (ARIA)</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md">Integração multimídia nativa</span>
+</li>
+</ul>
+</div>
+<div class="flex-1 w-full">
+<div class="bg-on-surface rounded-xl p-6 shadow-2xl relative">
+<div class="flex gap-2 mb-4">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full bg-on-tertiary-fixed-variant"></div>
+</div>
+<pre class="font-code-sm text-code-sm text-inverse-on-surface leading-relaxed overflow-x-auto"><code><span class="text-secondary-fixed">&lt;article&gt;</span>
+  <span class="text-secondary-fixed">&lt;header&gt;</span>
+    <span class="text-secondary-fixed">&lt;h1&gt;</span>Meu Primeiro Projeto<span class="text-secondary-fixed">&lt;/h1&gt;</span>
+  <span class="text-secondary-fixed">&lt;/header&gt;</span>
+  <span class="text-secondary-fixed">&lt;p&gt;</span>Bem-vindo ao Front-End.<span class="text-secondary-fixed">&lt;/p&gt;</span>
+<span class="text-secondary-fixed">&lt;/article&gt;</span></code></pre>
+</div>
+</div>
+</div>
+</section>
+<!-- CSS Section (Lavender Background) -->
+<section class="bg-secondary-container py-stack-lg overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row-reverse items-center gap-stack-lg">
+<div class="flex-1">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Estilo</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-stack-sm mb-stack-md">CSS: A Camada de Design</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">Cascading Style Sheets (CSS) é o que torna a web bonita. Com ele, você controla o layout, cores, fontes e espaçamentos. O CSS moderno permite criar layouts complexos com Grid e Flexbox, além de animações fluidas que melhoram a experiência do usuário.</p>
+<div class="grid grid-cols-2 gap-stack-sm">
+<div class="bg-white/50 p-4 rounded-lg">
+<h4 class="font-bold text-primary mb-1">Flexbox</h4>
+<p class="text-sm opacity-80">Layouts unidimensionais flexíveis.</p>
+</div>
+<div class="bg-white/50 p-4 rounded-lg">
+<h4 class="font-bold text-primary mb-1">Grid</h4>
+<p class="text-sm opacity-80">O poder das duas dimensões.</p>
+</div>
+</div>
+</div>
+<div class="flex-1 w-full">
+<img alt="CSS Grid and Visual Design" class="rounded-2xl shadow-xl w-full h-[400px] object-cover" data-alt="A macro shot of a sleek designer workspace with high-contrast UI elements on a high-resolution monitor. The screen displays complex CSS Grid layouts and vibrant color palettes in lavender and deep purple. Soft natural light illuminates the desk, highlighting the premium and technical atmosphere of a modern coding environment." src="https://lh3.googleusercontent.com/aida/ADBb0uhLB52g5AgbD6Leyr63-wOEH4jZhr-MGPmTGBHAHxU2v4Oi3DOlkSub4WkxByjyTsHKywDB3GY2zwhxf5qig2O4KKW5Xd6c1MYBbkniW0KXIlfXx5vxhiYLxBgYFj6bKxpvEGtojEXUPYqyvuuVFW-m1H1S2qGe3-57A2-FXduM1-We6ja5gvEYamEuK0BfsXaCkK6q_vkWPuLa1OpYNwVOLZUWoGhnm-uNSAdc9vzAe0lxLgidmnqAEcs"/>
+</div>
+</div>
+</section>
+<!-- JS Section -->
+<section class="bg-white py-stack-lg">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row items-center gap-stack-lg">
+<div class="flex-1">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Comportamento</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-stack-sm mb-stack-md">JavaScript: Inteligência Viva</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">O JavaScript transforma páginas estáticas em aplicações dinâmicas. Como linguagem de programação de alto nível, ele permite que você processe dados, controle o navegador e crie interfaces que reagem instantaneamente às ações do usuário.</p>
+<button class="bg-on-tertiary-fixed-variant text-white px-6 py-3 rounded-lg flex items-center gap-2 hover:bg-primary transition-colors">
+                        Explorar JS Moderno
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="flex-1 w-full grid grid-cols-2 gap-4">
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline/10 text-center">
+<div class="text-headline-lg font-bold text-primary mb-2">ES6+</div>
+<div class="text-label-caps">Modern Syntax</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline/10 text-center">
+<div class="text-headline-lg font-bold text-primary mb-2">Async</div>
+<div class="text-label-caps">Promises &amp; APIs</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline/10 text-center">
+<div class="text-headline-lg font-bold text-primary mb-2">DOM</div>
+<div class="text-label-caps">Interactivity</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline/10 text-center">
+<div class="text-headline-lg font-bold text-primary mb-2">State</div>
+<div class="text-label-caps">Management</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Comparison Table -->
+<section class="bg-background py-stack-lg">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">As Três Camadas do Desenvolvimento</h2>
+<p class="text-on-surface-variant">Como cada tecnologia contribui para o resultado final.</p>
+</div>
+<div class="overflow-x-auto rounded-xl shadow-lg border border-outline/10">
+<table class="w-full bg-white text-left">
+<thead>
+<tr class="bg-surface-container border-b border-outline/10">
+<th class="p-6 font-bold text-on-surface">Categoria</th>
+<th class="p-6 font-bold text-on-surface">HTML (Marcação)</th>
+<th class="p-6 font-bold text-on-surface">CSS (Estilo)</th>
+<th class="p-6 font-bold text-on-surface">JavaScript (Ação)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline/5">
+<tr>
+<td class="p-6 font-semibold text-primary">Função</td>
+<td class="p-6 font-body-md text-on-surface-variant">Definir o conteúdo e a estrutura.</td>
+<td class="p-6 font-body-md text-on-surface-variant">Definir a aparência e o layout.</td>
+<td class="p-6 font-body-md text-on-surface-variant">Adicionar lógica e interatividade.</td>
+</tr>
+<tr>
+<td class="p-6 font-semibold text-primary">Analogia</td>
+<td class="p-6 font-body-md text-on-surface-variant">O esqueleto de uma casa.</td>
+<td class="p-6 font-body-md text-on-surface-variant">A pintura e decoração.</td>
+<td class="p-6 font-body-md text-on-surface-variant">A fiação e automação.</td>
+</tr>
+<tr>
+<td class="p-6 font-semibold text-primary">Complexidade</td>
+<td class="p-6 font-body-md text-on-surface-variant"><span class="bg-secondary-container text-primary px-3 py-1 rounded-full text-xs font-bold">BAIXA</span></td>
+<td class="p-6 font-body-md text-on-surface-variant"><span class="bg-secondary-container text-primary px-3 py-1 rounded-full text-xs font-bold">MÉDIA</span></td>
+<td class="p-6 font-body-md text-on-surface-variant"><span class="bg-primary text-white px-3 py-1 rounded-full text-xs font-bold">ALTA</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Curiosities -->
+<section class="py-stack-lg max-w-container-max mx-auto px-margin-desktop">
+<div class="flex items-center gap-4 mb-stack-md">
+<div class="h-[2px] flex-1 bg-outline/10"></div>
+<h2 class="font-headline-md text-headline-md text-on-surface text-center px-4">Você sabia?</h2>
+<div class="h-[2px] flex-1 bg-outline/10"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md">
+<div class="flex flex-col items-center text-center p-6 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" data-icon="history">history</span>
+<h4 class="font-bold mb-2">Primeiro Site</h4>
+<p class="text-sm text-on-surface-variant">O primeiro site da história foi criado por Tim Berners-Lee em 1991 no CERN e ainda pode ser visitado hoje.</p>
+</div>
+<div class="flex flex-col items-center text-center p-6 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" data-icon="timer">timer</span>
+<h4 class="font-bold mb-2">JS em 10 dias</h4>
+<p class="text-sm text-on-surface-variant">Brendan Eich criou a primeira versão do JavaScript em apenas 10 dias em 1995 enquanto trabalhava na Netscape.</p>
+</div>
+<div class="flex flex-col items-center text-center p-6 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" data-icon="language">language</span>
+<h4 class="font-bold mb-2">Padrão W3C</h4>
+<p class="text-sm text-on-surface-variant">O consórcio W3C mantém os padrões da web para garantir que todas as tecnologias funcionem em qualquer navegador.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer: Footer -->
+<footer class="bg-surface-container-lowest dark:bg-inverse-surface w-full py-stack-lg border-t border-outline/10 dark:border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-base">
+<div class="flex flex-col items-center md:items-start gap-stack-sm">
+<div class="font-headline-md text-headline-md font-bold text-primary">FrontendMastery</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm text-center md:text-left">© 2024 FrontendMastery. All rights reserved. Built for technical mastery.</p>
+</div>
+<nav class="flex flex-wrap justify-center gap-stack-md">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Documentation</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Changelog</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Support</a>
+</nav>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for the cards
+        document.querySelectorAll('.layer-1-shadow').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.boxShadow = '0px 10px 30px rgba(31, 41, 55, 0.1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.boxShadow = '0px 4px 20px rgba(31, 41, 55, 0.05)';
+            });
+        });
+
+        // Sticky header behavior
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>
